@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>StudyHub - Ders Notları</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #2d6cdf;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 40px;
+    }
+
+    nav {
+      background: #1f4fbf;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .card {
+      background: white;
+      width: 250px;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      color: #2d6cdf;
+    }
+
+    button {
+      background: #2d6cdf;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #ddd;
+      margin-top: 30px;
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 StudyHub</h1>
+  <p>Ders Notları ve Özetler</p>
+</header>
+
+<nav>
+  <a href="#">Ana Sayfa</a>
+  <a href="#">Dersler</a>
+  <a href="#">Hakkında</a>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h3>📐 Matematik</h3>
+    <p>Temel formüller ve konu özetleri</p>
+    <button onclick="show('Matematik: Sayılar, denklemler, fonksiyonlar...')">Görüntüle</button>
+  </div>
+
+  <div class="card">
+    <h3>🔬 Fizik</h3>
+    <p>Kuvvet, hareket ve enerji</p>
+    <button onclick="show('Fizik: Newton kanunları, enerji türleri...')">Görüntüle</button>
+  </div>
+
+  <div class="card">
+    <h3>🧪 Kimya</h3>
+    <p>Elementler ve tepkimeler</p>
+    <button onclick="show('Kimya: Atom, periyodik tablo, bağlar...')">Görüntüle</button>
+  </div>
+
+  <div class="card">
+    <h3>🌍 Coğrafya</h3>
+    <p>Ülkeler ve doğa olayları</p>
+    <button onclick="show('Coğrafya: İklim, haritalar, yer şekilleri...')">Görüntüle</button>
+  </div>
+
+</div>
+
+<div id="popup">
+  <p id="text"></p>
+  <button onclick="closePopup()">Kapat</button>
+</div>
+
+<footer>
+  © 2026 StudyHub - Tüm hakları saklıdır
+</footer>
+
+<script>
+  function show(text) {
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("text").innerText = text;
+  }
+
+  function closePopup() {
+    document.getElementById("popup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>StudyHub Flashcards</title>
+
+<style>
+body{
+  font-family: Arial;
+  margin:0;
+  background:#f4f6f9;
+  text-align:center;
+}
+
+header{
+  background:#2d6cdf;
+  color:white;
+  padding:20px;
+}
+
+.container{
+  margin-top:30px;
+}
+
+/* FLASHCARD */
+.card{
+  width:300px;
+  height:180px;
+  margin:20px auto;
+  perspective:1000px;
+}
+
+.inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition:transform 0.6s;
+  transform-style:preserve-3d;
+}
+
+.card.flipped .inner{
+  transform:rotateY(180deg);
+}
+
+.front, .back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  font-size:18px;
+  padding:10px;
+}
+
+.front{
+  background:white;
+}
+
+.back{
+  background:#2d6cdf;
+  color:white;
+  transform:rotateY(180deg);
+}
+
+/* TIMER */
+.timer{
+  font-size:30px;
+  margin-top:20px;
+}
+
+button{
+  padding:10px 20px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:#2d6cdf;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📚 StudyHub Flashcards</h1>
+<p>9. & 10. Sınıf Özet + Çalışma Sistemi</p>
+</header>
+
+<div class="timer">
+⏱️ Süre: <span id="time">60</span> saniye
+</div>
+
+<button onclick="startTimer()">Başlat</button>
+<button onclick="resetTimer()">Sıfırla</button>
+
+<div class="container">
+
+<!-- FLASHCARD 1 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">📐 Matematik</div>
+    <div class="back">Denklemler, fonksiyonlar, sayılar</div>
+  </div>
+</div>
+
+<!-- FLASHCARD 2 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">🔬 Fizik</div>
+    <div class="back">Kuvvet, hareket, Newton yasaları</div>
+  </div>
+</div>
+
+<!-- FLASHCARD 3 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">🧪 Kimya</div>
+    <div class="back">Atom, periyodik tablo, bağlar</div>
+  </div>
+</div>
+
+<!-- FLASHCARD 4 -->
+<div class="card" onclick="flip(this)">
+  <div class="inner">
+    <div class="front">🌍 Coğrafya</div>
+    <div class="back">İklim, haritalar, yer şekilleri</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+let time = 60;
+let interval;
+
+// kart çevirme
+function flip(card){
+  card.classList.toggle("flipped");
+}
+
+// timer başlat
+function startTimer(){
+  clearInterval(interval);
+  interval = setInterval(()=>{
+    if(time > 0){
+      time--;
+      document.getElementById("time").innerText = time;
+    } else {
+      alert("Süre bitti! 📚");
+      clearInterval(interval);
+    }
+  },1000);
+}
+
+// reset
+function resetTimer(){
+  clearInterval(interval);
+  time = 60;
+  document.getElementById("time").innerText = time;
+}
+
+</script>
+
+</body>
+</html>
